@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  base: '/Family-Budget/',           // ← REPO NAME — change to match yours
   server: {
     port: 5173,
     proxy: {

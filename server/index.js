@@ -563,9 +563,23 @@ app.post(
   }
 );
 
-/* ============================================================
- *  DASHBOARD
- * ============================================================ */
+// ─────────────────────────────────────────────
+// DELETE a budget
+// ─────────────────────────────────────────────
+app.delete('/api/budgets/:id', authenticate, requireHousehold('admin'), async (req, res, next) => {
+  try {
+    const result = await db.models.Budget.deleteOne({
+      _id: req.params.id,
+      household: req.householdId,
+    });
+
+    if (result.deletedCount === 0) {
+      return res.status(404).json({ error: 'Budget not found' });
+    }
+
+    res.json({ ok: true });
+  } catch (e) { next(e); }
+});
 /* ============================================================
  *  DASHBOARD
  * ============================================================ */
