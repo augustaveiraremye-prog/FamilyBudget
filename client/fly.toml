@@ -1,9 +1,14 @@
-
-app = "your-frontend-app"
+app = "family-budget-client"
 primary_region = "jnb"
 
 [build]
   dockerfile = "Dockerfile"
+
+[build.args]
+  VITE_API_URL = "https://familybudget-p6ro8q.fly.dev"
+
+[env]
+  PORT = "8080"
 
 [http_service]
   internal_port = 8080
