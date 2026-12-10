@@ -1,24 +1,29 @@
-app = "family-budget-client"
-primary_region = "jnb"
+# fly.toml app configuration file generated for familybudget on 2026-12-10T12:14:52Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'familybudget'
+primary_region = 'iad'
 
 [build]
-  dockerfile = "Dockerfile"
+  dockerfile = 'Dockerfile'
 
-[build.args]
-  VITE_API_URL = "https://familybudget-p6ro8q.fly.dev"
+  [build.args]
+    VITE_API_URL = 'https://familybudget-p6ro8q.fly.dev'
 
 [env]
-  PORT = "8080"
+  PORT = '8080'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
-  processes = ["app"]
+  processes = ['app']
 
 [[vm]]
-  memory = "256mb"
-  cpu_kind = "shared"
+  memory = '256mb'
+  cpu_kind = 'shared'
   cpus = 1
