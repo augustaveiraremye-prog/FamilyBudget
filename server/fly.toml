@@ -1,5 +1,4 @@
-
-app = "family-budget-api-change-this"
+app = "family-budget-api-augustave"
 primary_region = "jnb"
 
 [build]
@@ -16,9 +15,9 @@ primary_region = "jnb"
   auto_start_machines = true
   min_machines_running = 1
 
-  [http_service.checks]
-    grace_period = "15s"
-    interval = "30s"
-    method = "GET"
-    timeout = "5s"
-    path = "/health"
+[[http_service.checks]]
+  grace_period = "15s"
+  interval = "30s"
+  method = "GET"
+  timeout = "5s"
+  path = "/health"
