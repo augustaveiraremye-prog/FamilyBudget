@@ -913,7 +913,7 @@ console.log('[boot] calling db.connectDB…');
 db.connectDB()
   .then(() => {
     console.log('[boot] db connected, starting http listener');
-    app.listen(PORT, () => console.log(`[server] listening on http://localhost:${PORT}`));
+    app.listen(PORT, '0.0.0.0', () => console.log(`[server] listening on http://localhost:${PORT}`));
   })
   .catch((err) => {
     console.error('[db] connection failed:', err.message);
