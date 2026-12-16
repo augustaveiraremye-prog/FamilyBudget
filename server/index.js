@@ -18,7 +18,13 @@ const db = require('./db');
 console.log('[boot] db module loaded, connectDB =', typeof db.connectDB);
 
 const app = express();
-app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));
+app.use(cors({
+  origin: [
+    'http://localhost:5173',
+    'https://familybudget-tyjriw.fly.dev',
+  ],
+  credentials: true,
+}));
 app.use(express.json());
 
 const BCRYPT_COST = Number(process.env.BCRYPT_COST) || 12;
