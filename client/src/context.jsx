@@ -64,19 +64,34 @@ export function AuthProvider({ children }) {
   }, []);
 
   // ---- Login ----
-  const login = useCallback(async (email, password) => {
-    const res = await api.post('/api/auth/login', { email, password });
-    setToken(res.data.token);
+ const login = useCallback(async (email, password) => {
+  const res = await api.post('/api/auth/login', { email, password });
+  setToken(res.data.token);
 
-    // Re-fetch the user so `mustChangePassword` and memberships are fresh
-    const me = await api.get('/api/auth/me');
-    setUser(me.data.user);
+  // Re-fetch user
+  const me = await api.get('/api/auth/me');
+  setUser(me.data.user);
 
-    return {
-      ...res.data,
-      mustChangePassword: me.data.user?.mustChangePassword || false,
-    };
-  }, []);
+  // Fetch households + set the header NOW (before login() returns)
+  const hhRes = await api.get('/api/households');
+  const list = hhRes.data.households || [];
+  setHouseholds(list);
+
+  if (list.length > 0) {
+    const savedId = localStorage.getItem('householdId');
+    const picked = list.find((h) => h._id === savedId) || list[0];
+    setActiveHousehold(picked);
+    setHousehold(picked._id);      // ← persists to localStorage
+  } else {
+    setActiveHousehold(null);
+    setHousehold(null);
+  }
+
+  return {
+    ...res.data,
+    mustChangePassword: me.data.user?.mustChangePassword || false,
+  };
+}, []);
 
   // ---- Logout ----
   const logout = useCallback(async () => {
