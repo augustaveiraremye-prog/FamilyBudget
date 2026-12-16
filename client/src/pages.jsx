@@ -30,6 +30,12 @@ export function Login() {
         navigate('/change-password', { replace: true });
       } else {
         navigate('/', { replace: true });
+
+        // Refresh the page after 1s so api.js re-initializes with
+        // x-household-id from localStorage before any fetch fires.
+        setTimeout(() => {
+          window.location.reload();
+        }, 1000);
       }
     } catch (err) {
       setError(err.response?.data?.error || 'Login failed');
